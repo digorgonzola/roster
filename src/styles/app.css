@@ -1,6 +1,6 @@
 /*
  * App stylesheet for the "Quiet ledger" design shared with bill-tracker.
- * Uses only tokens from tokens.css. Shell, page header, buttons, forms,
+ * Uses only tokens from app-switcher/tokens.css. Shell, page header, buttons, forms,
  * cards and tables follow bill-tracker's src/styles/app.css; the roster
  * views (week grid, chore editor, my day) build on the same parts.
  */
@@ -165,7 +165,7 @@ button { font: inherit; color: inherit; }
   border-radius: var(--radius-control);
   background: var(--accent-subtle);
 }
-.app-banner-error { background: var(--danger-bg); color: var(--danger); }
+.app-banner-error { background: var(--status-overdue-bg); color: var(--status-overdue); }
 .app-banner .btn:first-of-type { margin-left: auto; }
 
 /* ---------- Page header ---------- */
@@ -221,8 +221,8 @@ button { font: inherit; color: inherit; }
 }
 .btn-ghost:hover { background: var(--accent-subtle); color: var(--accent-hover); }
 
-.btn-danger { border-color: var(--danger); color: var(--danger); }
-.btn-danger:hover { background: var(--danger-bg); color: var(--danger); }
+.btn-danger { border-color: var(--status-overdue); color: var(--status-overdue); }
+.btn-danger:hover { background: var(--status-overdue-bg); color: var(--status-overdue); }
 
 .btn-icon { width: var(--target-touch); padding: 0; }
 .btn-block { width: 100%; justify-content: flex-start; }
@@ -390,8 +390,8 @@ button.tag:hover { background: var(--surface-hover); color: var(--text-primary);
   background: color-mix(in srgb, var(--surface-raised) 72%, transparent);
 }
 .avatar-unassigned {
-  border: 1px dashed var(--warning-edge);
-  background: var(--warning-bg); color: var(--warning);
+  border: 1px dashed var(--status-due-soon-edge);
+  background: var(--status-due-soon-bg); color: var(--status-due-soon);
 }
 
 .pat-stripe  { background-image: repeating-linear-gradient(45deg, transparent 0 3px, rgba(0,0,0,.35) 3px 5px); }
@@ -405,7 +405,7 @@ button.tag:hover { background: var(--surface-hover); color: var(--text-primary);
 /* Load and progress bars: neutral ink on a sunken track. */
 .rail-load-bar, .pt-load, .myday-progress-bar {
   display: block; height: 8px; overflow: hidden;
-  border-radius: var(--radius-control); background: var(--chart-track);
+  border-radius: var(--radius-control); background: var(--surface-sunken);
 }
 .rail-load-bar > span, .pt-load > span, .myday-progress-bar > span {
   display: block; height: 100%; min-width: 2px; background: var(--chart-mark);
@@ -475,8 +475,8 @@ button.tag:hover { background: var(--surface-hover); color: var(--text-primary);
   border-bottom: 1px solid var(--border);
 }
 .lane-person strong { font-weight: var(--font-weight-medium); }
-.lane-unassigned { background: color-mix(in srgb, var(--warning-bg) 60%, transparent); }
-.lane-unassigned .lane-person { color: var(--warning); }
+.lane-unassigned { background: color-mix(in srgb, var(--status-due-soon-bg) 60%, transparent); }
+.lane-unassigned .lane-person { color: var(--status-due-soon); }
 
 .chip {
   min-height: 32px; min-width: 0;
@@ -489,9 +489,9 @@ button.tag:hover { background: var(--surface-hover); color: var(--text-primary);
 .chip:hover { border-color: var(--border-strong); background: var(--surface-hover); }
 .chip-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .chip-unassigned, .lane-unassigned .chip {
-  border: 1px dashed var(--warning-edge); background: var(--warning-bg); color: var(--warning);
+  border: 1px dashed var(--status-due-soon-edge); background: var(--status-due-soon-bg); color: var(--status-due-soon);
 }
-.chip-unassigned:hover, .lane-unassigned .chip:hover { border-style: solid; background: var(--warning-bg); }
+.chip-unassigned:hover, .lane-unassigned .chip:hover { border-style: solid; background: var(--status-due-soon-bg); }
 .chip-done .chip-name { text-decoration: line-through; }
 .chip-done { opacity: 0.6; }
 .chip-dim { opacity: 0.3; }
@@ -511,8 +511,8 @@ button.tag:hover { background: var(--surface-hover); color: var(--text-primary);
 .rail-assign {
   display: flex; justify-content: space-between; align-items: center; gap: var(--space-8);
   width: 100%; min-height: 40px; padding: var(--space-8) var(--space-12); margin-bottom: var(--space-8);
-  border: 1px dashed var(--warning-edge); border-radius: var(--radius-control);
-  background: var(--warning-bg); color: var(--warning);
+  border: 1px dashed var(--status-due-soon-edge); border-radius: var(--radius-control);
+  background: var(--status-due-soon-bg); color: var(--status-due-soon);
   text-align: left; cursor: pointer;
 }
 .rail-assign:hover { border-style: solid; }
@@ -556,7 +556,7 @@ button.tag:hover { background: var(--surface-hover); color: var(--text-primary);
   background: var(--surface-sunken); color: var(--text-secondary);
   font-size: var(--font-size-12); font-weight: var(--font-weight-medium); white-space: nowrap;
 }
-.chore-row-tag.unassigned { border: 1px dashed var(--warning-edge); background: var(--warning-bg); color: var(--warning); }
+.chore-row-tag.unassigned { border: 1px dashed var(--status-due-soon-edge); background: var(--status-due-soon-bg); color: var(--status-due-soon); }
 .chore-item.off .chore-row-main strong, .chore-item.off .chore-row-tag { color: var(--text-muted); }
 .chores-footer {
   margin: 0; padding: var(--space-12) var(--space-16);
@@ -623,8 +623,8 @@ button.tag:hover { background: var(--surface-hover); color: var(--text-primary);
 .byday-rows { display: flex; flex-direction: column; gap: var(--space-8); }
 .byday-row { display: flex; align-items: center; gap: var(--space-8); }
 .byday-day { width: 44px; font-weight: var(--font-weight-semibold); }
-.editor-error { margin: 0; color: var(--danger); font-weight: var(--font-weight-medium); }
-.editor-warn { margin: 0; color: var(--warning); }
+.editor-error { margin: 0; color: var(--status-overdue); font-weight: var(--font-weight-medium); }
+.editor-warn { margin: 0; color: var(--status-due-soon); }
 .editor-note { margin: 0; color: var(--text-secondary); }
 .editor-actions {
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8);
@@ -674,9 +674,9 @@ button.tag:hover { background: var(--surface-hover); color: var(--text-primary);
   font-weight: var(--font-weight-semibold);
 }
 .avail-cell.on {
-  border-color: var(--warning-edge);
-  background-color: var(--warning-bg);
-  background-image: repeating-linear-gradient(45deg, transparent 0 3px, var(--warning-edge) 3px 4px);
+  border-color: var(--status-due-soon-edge);
+  background-color: var(--status-due-soon-bg);
+  background-image: repeating-linear-gradient(45deg, transparent 0 3px, var(--status-due-soon-edge) 3px 4px);
 }
 .avail-part {
   padding-right: var(--space-8);
@@ -710,7 +710,7 @@ button.tag:hover { background: var(--surface-hover); color: var(--text-primary);
   gap: var(--space-24); align-items: start;
 }
 .settings-label { padding-top: var(--space-8); font-weight: var(--font-weight-medium); }
-.settings-label-danger { color: var(--danger); }
+.settings-label-danger { color: var(--status-overdue); }
 
 .slot-tags { display: flex; gap: var(--space-8); flex-wrap: wrap; align-items: center; }
 .slot-tags .tag { cursor: default; }
@@ -725,7 +725,7 @@ button.tag:hover { background: var(--surface-hover); color: var(--text-primary);
   background: var(--surface);
 }
 .share-status { display: flex; align-items: center; gap: var(--space-8); font-weight: var(--font-weight-medium); }
-.share-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--success-edge); }
+.share-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--status-paid-edge); }
 .share-card-note { margin: 0; }
 .share-card-actions {
   display: flex; gap: var(--space-8); align-items: center;
@@ -783,7 +783,7 @@ button.tag:hover { background: var(--surface-hover); color: var(--text-primary);
 .mset-row-main .mset-row-label { margin-right: 0; }
 .mset-row-top { display: flex; align-items: center; gap: var(--space-8); }
 .mset-row-sub { font-size: var(--font-size-12); }
-.mset-row-danger .mset-row-label { color: var(--danger); }
+.mset-row-danger .mset-row-label { color: var(--status-overdue); }
 .mset-chevron { flex: none; color: var(--text-muted); transition: transform var(--duration-fast); }
 .mset-chevron.open { transform: rotate(90deg); }
 .mset-detail { padding: var(--space-16); background: var(--surface); }
@@ -820,7 +820,7 @@ button.tag:hover { background: var(--surface-hover); color: var(--text-primary);
 .print-preview {
   margin-top: var(--space-24); padding: var(--space-12);
   border: 1px dashed var(--border-strong); border-radius: var(--radius-container);
-  background: var(--paper); overflow-x: auto;
+  background: var(--neutral-0); overflow-x: auto;
 }
 
 /* ---------- Assign sheet: dialog on desktop, bottom sheet on mobile ---------- */
@@ -855,7 +855,7 @@ button.tag:hover { background: var(--surface-hover); color: var(--text-primary);
 .assign-name { flex: 1; font-weight: var(--font-weight-medium); }
 .assign-count { color: var(--text-muted); font-size: var(--font-size-12); }
 .assign-count.accent { color: var(--accent); font-weight: var(--font-weight-medium); }
-.assign-count.warn { color: var(--warning); font-weight: var(--font-weight-medium); }
+.assign-count.warn { color: var(--status-due-soon); font-weight: var(--font-weight-medium); }
 .assign-rotate { border-style: dashed; }
 .assign-rotate-icon {
   width: 28px; height: 28px; flex: none;
@@ -885,7 +885,7 @@ button.tag:hover { background: var(--surface-hover); color: var(--text-primary);
 }
 .myday-progress { display: flex; align-items: center; gap: var(--space-12); }
 .myday-progress-bar { flex: 1; }
-.myday-progress-bar > span { background: var(--success-edge); }
+.myday-progress-bar > span { background: var(--status-paid-edge); }
 .myday-progress-count { font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; }
 .myday-body { display: flex; flex-direction: column; gap: var(--space-24); }
 .myday-slot h6, .mweek-body h6 { margin-bottom: var(--space-8); color: var(--text-secondary); }
@@ -904,7 +904,7 @@ button.tag:hover { background: var(--surface-hover); color: var(--text-primary);
   font-weight: var(--font-weight-semibold);
 }
 .myday-row.done { opacity: 0.7; }
-.myday-row.done .myday-check { border-color: var(--success); background: var(--success); color: var(--surface-raised); }
+.myday-row.done .myday-check { border-color: var(--status-paid); background: var(--status-paid); color: var(--surface-raised); }
 .myday-row.done .myday-row-name { text-decoration: line-through; }
 .myday-row-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .myday-row-name { font-weight: var(--font-weight-semibold); }
@@ -937,9 +937,9 @@ button.tag:hover { background: var(--surface-hover); color: var(--text-primary);
 .mweek-body { padding-top: var(--space-24); }
 .mweek-row-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: var(--font-weight-medium); }
 .mweek-row-tod { font-size: var(--font-size-12); }
-.mweek-row.unassigned { border: 1px dashed var(--warning-edge); background: var(--warning-bg); color: var(--warning); }
+.mweek-row.unassigned { border: 1px dashed var(--status-due-soon-edge); background: var(--status-due-soon-bg); color: var(--status-due-soon); }
 .mweek-row.unassigned .mweek-row-name { font-weight: var(--font-weight-semibold); }
-.mweek-row-assign { font-weight: var(--font-weight-semibold); color: var(--warning); }
+.mweek-row-assign { font-weight: var(--font-weight-semibold); color: var(--status-due-soon); }
 .mweek-add { margin-top: var(--space-16); justify-content: center; }
 
 /* ---------- Touch targets: 44px minimum on coarse pointers ---------- */
