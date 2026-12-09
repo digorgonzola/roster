@@ -170,8 +170,8 @@ importers:
   .:
     dependencies:
       app-switcher:
-        specifier: github:digorgonzola/app-switcher#v0.1.4
-        version: https://codeload.github.com/digorgonzola/app-switcher/tar.gz/534dc589c2e298de56d6fe92cc11f98d76e35977(lucide-react@1.46.0(react@19.2.8))(react@19.2.8)
+        specifier: github:digorgonzola/app-switcher#v0.2.0
+        version: https://codeload.github.com/digorgonzola/app-switcher/tar.gz/aea8e822b30877a910e896320dd7f639188ce341(lucide-react@1.46.0(react@19.2.8))(react@19.2.8)
       jose:
         specifier: 6.2.12
         version: 6.2.12
@@ -934,9 +934,9 @@ packages:
   '@vitest/utils@4.1.12':
     resolution: {integrity: sha512-Q3awXrwOfEV+qc3WmO5ONyE0yO7Q1gQ9/oyHxGLZ/pl7N3NO/ZztqQwKLuwMkV+CA1JYSIeO3gkHnRDIo4AVaA==}
 
-  app-switcher@https://codeload.github.com/digorgonzola/app-switcher/tar.gz/534dc589c2e298de56d6fe92cc11f98d76e35977:
-    resolution: {gitHosted: true, integrity: sha512-WXHUyzLFPvgcp55z/8D0RtRcgWmEYLfxsJB8YGgIjbYMReqcN6IuwUyvRyXFFHF2dUbkAyauWzdkGKgR5DXrQg==, tarball: https://codeload.github.com/digorgonzola/app-switcher/tar.gz/534dc589c2e298de56d6fe92cc11f98d76e35977}
-    version: 0.1.4
+  app-switcher@https://codeload.github.com/digorgonzola/app-switcher/tar.gz/aea8e822b30877a910e896320dd7f639188ce341:
+    resolution: {gitHosted: true, integrity: sha512-r9lbrxqSAvxoXg8V3nJ263Uw0iF0I+xERg32pKNPTp4UYyy0iIAAF9naHutBu05Y83DSkSB9RR+Q+c1eWm6Sbg==, tarball: https://codeload.github.com/digorgonzola/app-switcher/tar.gz/aea8e822b30877a910e896320dd7f639188ce341}
+    version: 0.2.0
     engines: {node: '>=22', pnpm: '>=11'}
     peerDependencies:
       lucide-react: ^1.0.0
@@ -1801,7 +1801,7 @@ snapshots:
       convert-source-map: 2.0.0
       tinyrainbow: 3.2.0
 
-  app-switcher@https://codeload.github.com/digorgonzola/app-switcher/tar.gz/534dc589c2e298de56d6fe92cc11f98d76e35977(lucide-react@1.46.0(react@19.2.8))(react@19.2.8):
+  app-switcher@https://codeload.github.com/digorgonzola/app-switcher/tar.gz/aea8e822b30877a910e896320dd7f639188ce341(lucide-react@1.46.0(react@19.2.8))(react@19.2.8):
     dependencies:
       lucide-react: 1.46.0(react@19.2.8)
       react: 19.2.8
