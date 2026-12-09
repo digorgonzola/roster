@@ -29,8 +29,8 @@ name: Required Checks
 # moment the PR leaves draft. That run sees the draft's `skipped` run on the
 # same SHA, which started before the event (pull_request.updated_at, the
 # action's event-time default). The action holds it through the grace window,
-# so the gate cannot pass on it before ci.yml's real run registers and
-# supersedes it.
+# so the gate does not pass on it as long as ci.yml's real run registers
+# within that window and supersedes it.
 
 on:
   pull_request_target: # zizmor: ignore[dangerous-triggers] base-branch gate; action loaded via $/ from base commit, no checkout, no PR code executed (see header)
@@ -42,12 +42,14 @@ on:
       - reopened
       - ready_for_review
 
-# github.ref is the BASE ref under pull_request_target, so key concurrency on
-# the PR number. Otherwise every PR shares one group and they cancel each
-# other. The head SHA is in the group too so a run for a stale SHA can never
-# cancel the run for the current SHA; same-SHA duplicates still dedupe.
+# One gate per PR, keyed on the PR number: github.ref is the BASE ref under
+# pull_request_target, so it would put every PR in one group. A newer event
+# supersedes the running gate. The ruleset reads the newest `Required Checks`
+# check run on the head SHA; until the replacement finishes, that is a
+# cancelled or queued run, which blocks a merge rather than letting an
+# earlier green result stand.
 concurrency:
-  group: required-checks-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
+  group: required-checks-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 permissions:
