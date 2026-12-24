@@ -39,9 +39,14 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          persist-credentials: false
+          # semgrep ci runs `git fetch` to find the PR merge base, which needs
+          # the token in a private repo. The token is contents: read, and this
+          # job uploads no artifact that could leak it.
+          persist-credentials: true
 
       - name: Run Semgrep
-        run: semgrep ci
+        # By default semgrep ci exits 0 when the scan itself breaks (no token,
+        # failed fetch), which shows as a green check with nothing scanned.
+        run: semgrep ci --no-suppress-errors
         env:
           SEMGREP_APP_TOKEN: ${{ secrets.SEMGREP_APP_TOKEN }}
